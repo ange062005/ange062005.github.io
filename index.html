@@ -13,7 +13,7 @@ body{
   color:white;
   overflow:hidden;
   text-align:center;
-  background: linear-gradient(to top, #7ec850, #c5f0a4);
+  background: linear-gradient(to top, #7ec850, #c5f0a4); /* Fondo jardín */
 }
 
 .container{
@@ -29,14 +29,19 @@ h1{
 }
 
 .poema{
+  position:absolute;
+  width:90%;
+  left:5%;
   font-size:22px;
   line-height:1.6;
-  margin:30px;
-  display:none; /* empieza oculto */
+  color:white;
+  text-shadow:0 0 10px pink;
+  opacity:0;
+  transition: transform 4s linear, opacity 2s ease;
 }
 
 button{
-  margin:15px 10px;
+  margin-top:20px;
   padding:15px 30px;
   font-size:18px;
   border:none;
@@ -57,7 +62,7 @@ canvas{
 
 #pochacco{
   position:fixed;
-  bottom:10px;
+  bottom:20px;
   left:0px;
   width:120px;
   z-index:3;
@@ -84,15 +89,13 @@ canvas{
 <p class="poema">Eres mi pensamiento favorito, mi sonrisa involuntaria, mi pedacito de eternidad ✨</p>
 <p class="poema">Gracias por existir, por ser tú, por quedarte en mi corazón 💖</p>
 
-<button id="siguiente">Siguiente poema</button>
 <button id="playMusic">▶️ Tocar música</button>
 <audio id="music" loop>
   <source src="https://files.catbox.moe/6o2k5v.mp3" type="audio/mpeg">
 </audio>
 </div>
 
-<!-- Pochacco animado -->
-<img id="pochacco" src="https://i.ibb.co/MsH6KXH/pochacco.png" alt="Pochacco">
+<img id="pochacco" src="https://i.ibb.co/5nB6T3F/pochacco.png" alt="Pochacco">
 
 <script>
 // --- Corazones flotando ---
@@ -109,20 +112,34 @@ for(let i=0;i<120;i++)hearts.push(new Heart());
 function animate(){ctx.clearRect(0,0,canvas.width,canvas.height);hearts.forEach((h,i)=>{drawHeart(h.x,h.y,h.size,h.alpha);h.y-=h.speed;if(h.y<-50)hearts[i]=new Heart();});requestAnimationFrame(animate);}
 animate();
 
-// --- Mostrar poemas con botón ---
-const poemas=document.querySelectorAll(".poema");
-let indice=0;
-document.getElementById("siguiente").addEventListener("click",()=>{
-  if(indice<poemas.length){
-    poemas[indice].style.display="block";
-    indice++;
-  }
-});
-
 // --- Música ---
 document.getElementById("playMusic").addEventListener("click",()=>{
   document.getElementById("music").play();
 });
+
+// --- Poemas bajando automáticamente ---
+const poemas=document.querySelectorAll(".poema");
+let poemaIndex=0;
+function bajarPoema(){
+  if(poemaIndex<poemas.length){
+    let p = poemas[poemaIndex];
+    p.style.top='-100px';
+    p.style.opacity=1;
+    // Animación bajando
+    setTimeout(()=>{
+      p.style.transform='translateY(600px)';
+    },100);
+    // Saltito de Pochacco si está cerca
+    setInterval(()=>{
+      const pochacco=document.getElementById("pochacco");
+      pochacco.style.transform='translateY(-10px)';
+      setTimeout(()=>pochacco.style.transform='translateY(0px)',300);
+    },2000);
+    poemaIndex++;
+    setTimeout(bajarPoema, 3500); // Cada poema baja después del anterior
+  }
+}
+bajarPoema();
 
 // --- Pochacco caminando ---
 const pochacco=document.getElementById("pochacco");
@@ -135,7 +152,6 @@ function moverPochacco(){
   requestAnimationFrame(moverPochacco);
 }
 moverPochacco();
-
 </script>
 
 </body>
