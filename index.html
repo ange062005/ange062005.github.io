@@ -8,12 +8,12 @@
 <style>
 body{
   margin:0;
-  height:100vh;
-  background: radial-gradient(circle at top, #ff9acb, #ff4d88, #2b0018);
-  overflow:hidden;
+  padding:0;
   font-family:'Segoe UI', sans-serif;
+  background: radial-gradient(circle at top, #ff9acb, #ff4d88, #2b0018);
   color:white;
   text-align:center;
+  overflow:hidden;
 }
 
 .container{
@@ -26,18 +26,13 @@ h1{
   font-size:42px;
   margin-bottom:15px;
   text-shadow:0 0 15px pink,0 0 30px hotpink;
-  animation: glow 2s infinite alternate;
 }
 
-p{
+.poema{
   font-size:22px;
   line-height:1.6;
-  margin:15px;
-}
-
-.msg{
-  font-size:20px;
-  animation: float 4s infinite ease-in-out;
+  margin:30px;
+  display:none; /* empieza oculto */
 }
 
 button{
@@ -58,17 +53,6 @@ canvas{
   left:0;
   z-index:1;
 }
-
-@keyframes glow{
-  from{ text-shadow:0 0 10px pink; }
-  to{ text-shadow:0 0 30px hotpink,0 0 50px deeppink; }
-}
-
-@keyframes float{
-  0%{ transform:translateY(0); }
-  50%{ transform:translateY(-10px); }
-  100%{ transform:translateY(0); }
-}
 </style>
 </head>
 
@@ -77,110 +61,55 @@ canvas{
 <canvas id="c"></canvas>
 
 <div class="container">
-  <h1>Te amo mi vida 💕</h1>
+<h1>Te amo mucho mi pequeña Eli 💕</h1>
 
-<p class="msg">
-Te amo mi vida 💕<br>
-Te amo mi pequeña Eli 💖<br>
-Te amo más de lo que las palabras alcanzan 💞<br><br>
+<p class="poema">Te amo mi vida 💕<br>Te amo mi pequeña Eli 💖<br>Te amo más de lo que las palabras alcanzan 💞</p>
+<p class="poema">Eres mi poema favorito,<br>el que leo con el alma y jamás me canso de sentir ✨</p>
+<p class="poema">Si supieras cuántas veces mi corazón pronuncia tu nombre sin que yo diga nada 💓</p>
+<p class="poema">Te amo en los días buenos, te amo aún más en los difíciles, te amo siempre 🫶</p>
+<p class="poema">Eres calma cuando todo tiembla, luz cuando dudo, hogar cuando me pierdo 🌸</p>
+<p class="poema">No prometo perfección, pero sí amor sincero, miradas honestas, y un corazón que siempre te elige 💞</p>
+<p class="poema">Si el amor tuviera nombre, llevaría el tuyo 💕</p>
+<p class="poema">Hoy te amo, mañana te amo más, y siempre… te amo infinito ♾️</p>
+<p class="poema">Eres mi pensamiento favorito, mi sonrisa involuntaria, mi pedacito de eternidad ✨</p>
+<p class="poema">Gracias por existir, por ser tú, por quedarte en mi corazón 💖</p>
 
-Eres mi poema favorito,<br>
-el que leo con el alma<br>
-y jamás me canso de sentir ✨<br><br>
-
-Si supieras cuántas veces<br>
-mi corazón pronuncia tu nombre<br>
-sin que yo diga nada 💓<br><br>
-
-Te amo en los días buenos,<br>
-te amo aún más en los difíciles,<br>
-te amo siempre 🫶<br><br>
-
-Eres calma cuando todo tiembla,<br>
-luz cuando dudo,<br>
-hogar cuando me pierdo 🌸<br><br>
-
-Te amo mi amor,<br>
-te amo mi vida,<br>
-te amo porque sí,<br>
-porque eres tú 💘
-</p>
-
-<p class="msg">
-No prometo perfección,<br>
-pero sí amor sincero,<br>
-miradas honestas,<br>
-y un corazón que siempre te elige 💞<br><br>
-
-Si el amor tuviera nombre,<br>
-llevaría el tuyo 💕<br><br>
-
-Hoy te amo,<br>
-mañana te amo más,<br>
-y siempre… te amo infinito ♾️
-</p>
-
-<p class="msg">
-Eres mi pensamiento favorito,<br>
-mi sonrisa involuntaria,<br>
-mi pedacito de eternidad ✨<br><br>
-
-Gracias por existir,<br>
-por ser tú,<br>
-por quedarte en mi corazón 💖
-</p>
-
-  <button onclick="document.getElementById('music').play()">▶️ Toca para escuchar</button>
-</div>
-
+<button id="siguiente">Siguiente poema</button>
+<button id="playMusic">▶️ Tocar música</button>
 <audio id="music" loop>
   <source src="https://files.catbox.moe/6o2k5v.mp3" type="audio/mpeg">
 </audio>
+</div>
 
 <script>
+// Corazones flotando
 const canvas=document.getElementById("c");
 const ctx=canvas.getContext("2d");
-
-function resize(){
-  canvas.width=innerWidth;
-  canvas.height=innerHeight;
-}
+function resize(){canvas.width=innerWidth;canvas.height=innerHeight;}
 resize();
 addEventListener("resize",resize);
 
 let hearts=[];
-function Heart(){
-  this.x=Math.random()*canvas.width;
-  this.y=canvas.height+Math.random()*200;
-  this.size=Math.random()*10+6;
-  this.speed=Math.random()*1.5+0.5;
-  this.alpha=Math.random()*0.5+0.5;
-}
-
-function drawHeart(x,y,s,a){
-  ctx.save();
-  ctx.globalAlpha=a;
-  ctx.fillStyle="hotpink";
-  ctx.beginPath();
-  ctx.moveTo(x,y);
-  ctx.bezierCurveTo(x-s,y-s,x-2*s,y+s/2,x,y+2*s);
-  ctx.bezierCurveTo(x+2*s,y+s/2,x+s,y-s,x,y);
-  ctx.fill();
-  ctx.restore();
-}
-
-for(let i=0;i<120;i++) hearts.push(new Heart());
-
-function animate(){
-  ctx.clearRect(0,0,canvas.width,canvas.height);
-  hearts.forEach((h,i)=>{
-    drawHeart(h.x,h.y,h.size,h.alpha);
-    h.y-=h.speed;
-    if(h.y<-50) hearts[i]=new Heart();
-  });
-  requestAnimationFrame(animate);
-}
+function Heart(){this.x=Math.random()*canvas.width;this.y=canvas.height+Math.random()*200;this.size=Math.random()*10+6;this.speed=Math.random()*1.5+0.5;this.alpha=Math.random()*0.5+0.5;}
+function drawHeart(x,y,s,a){ctx.save();ctx.globalAlpha=a;ctx.fillStyle="hotpink";ctx.beginPath();ctx.moveTo(x,y);ctx.bezierCurveTo(x-s,y-s,x-2*s,y+s/2,x,y+2*s);ctx.bezierCurveTo(x+2*s,y+s/2,x+s,y-s,x,y);ctx.fill();ctx.restore();}
+for(let i=0;i<120;i++)hearts.push(new Heart());
+function animate(){ctx.clearRect(0,0,canvas.width,canvas.height);hearts.forEach((h,i)=>{drawHeart(h.x,h.y,h.size,h.alpha);h.y-=h.speed;if(h.y<-50)hearts[i]=new Heart();});requestAnimationFrame(animate);}
 animate();
+
+// Mostrar poemas con botón
+const poemas=document.querySelectorAll(".poema");
+let indice=0;
+document.getElementById("siguiente").addEventListener("click",()=>{
+  if(indice<poemas.length){
+    poemas[indice].style.display="block";
+    indice++;
+  }
+});
+
+// Música con botón
+document.getElementById("playMusic").addEventListener("click",()=>{
+  document.getElementById("music").play();
+});
 </script>
 
 </body>
