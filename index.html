@@ -10,10 +10,10 @@ body{
   margin:0;
   padding:0;
   font-family:'Segoe UI', sans-serif;
-  background: radial-gradient(circle at top, #ff9acb, #ff4d88, #2b0018);
   color:white;
-  text-align:center;
   overflow:hidden;
+  text-align:center;
+  background: linear-gradient(to top, #7ec850, #c5f0a4);
 }
 
 .container{
@@ -36,7 +36,7 @@ h1{
 }
 
 button{
-  margin-top:20px;
+  margin:15px 10px;
   padding:15px 30px;
   font-size:18px;
   border:none;
@@ -45,6 +45,7 @@ button{
   color:#ff2d6f;
   font-weight:bold;
   box-shadow:0 0 20px white;
+  cursor:pointer;
 }
 
 canvas{
@@ -52,6 +53,15 @@ canvas{
   top:0;
   left:0;
   z-index:1;
+}
+
+#pochacco{
+  position:fixed;
+  bottom:10px;
+  left:0px;
+  width:120px;
+  z-index:3;
+  transition: transform 0.5s ease;
 }
 </style>
 </head>
@@ -81,8 +91,11 @@ canvas{
 </audio>
 </div>
 
+<!-- Pochacco animado -->
+<img id="pochacco" src="https://i.ibb.co/MsH6KXH/pochacco.png" alt="Pochacco">
+
 <script>
-// Corazones flotando
+// --- Corazones flotando ---
 const canvas=document.getElementById("c");
 const ctx=canvas.getContext("2d");
 function resize(){canvas.width=innerWidth;canvas.height=innerHeight;}
@@ -96,7 +109,7 @@ for(let i=0;i<120;i++)hearts.push(new Heart());
 function animate(){ctx.clearRect(0,0,canvas.width,canvas.height);hearts.forEach((h,i)=>{drawHeart(h.x,h.y,h.size,h.alpha);h.y-=h.speed;if(h.y<-50)hearts[i]=new Heart();});requestAnimationFrame(animate);}
 animate();
 
-// Mostrar poemas con botón
+// --- Mostrar poemas con botón ---
 const poemas=document.querySelectorAll(".poema");
 let indice=0;
 document.getElementById("siguiente").addEventListener("click",()=>{
@@ -106,10 +119,23 @@ document.getElementById("siguiente").addEventListener("click",()=>{
   }
 });
 
-// Música con botón
+// --- Música ---
 document.getElementById("playMusic").addEventListener("click",()=>{
   document.getElementById("music").play();
 });
+
+// --- Pochacco caminando ---
+const pochacco=document.getElementById("pochacco");
+let posX=0;
+let direction=1;
+function moverPochacco(){
+  posX+=2*direction;
+  if(posX>window.innerWidth-140 || posX<0) direction*=-1;
+  pochacco.style.left=posX+'px';
+  requestAnimationFrame(moverPochacco);
+}
+moverPochacco();
+
 </script>
 
 </body>
