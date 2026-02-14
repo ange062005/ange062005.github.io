@@ -1,88 +1,186 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <title>Mi pequeña Eli 💕</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi pequeña Eli 💕</title>
 
-  <style>
-    body {
-      margin: 0;
-      height: 100vh;
-      background: linear-gradient(135deg, #ff5f9e, #7b2ff7);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      font-family: Arial, sans-serif;
-      overflow: hidden;
-      text-align: center;
-      color: white;
-    }
+<style>
+body{
+  margin:0;
+  height:100vh;
+  background: radial-gradient(circle at top, #ff9acb, #ff4d88, #2b0018);
+  overflow:hidden;
+  font-family:'Segoe UI', sans-serif;
+  color:white;
+  text-align:center;
+}
 
-    h1 {
-      font-size: 2.2em;
-      margin-bottom: 10px;
-      animation: aparecer 2s ease;
-    }
+.container{
+  position:relative;
+  z-index:2;
+  padding:20px;
+}
 
-    p {
-      font-size: 1.2em;
-      max-width: 320px;
-      animation: aparecer 3s ease;
-    }
+h1{
+  font-size:42px;
+  margin-bottom:15px;
+  text-shadow:0 0 15px pink,0 0 30px hotpink;
+  animation: glow 2s infinite alternate;
+}
 
-    @keyframes aparecer {
-      from { opacity: 0; transform: translateY(-20px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+p{
+  font-size:22px;
+  line-height:1.6;
+  margin:15px;
+}
 
-    .heart {
-      position: absolute;
-      color: rgba(255,255,255,0.8);
-      animation: flotar 6s linear infinite;
-    }
+.msg{
+  font-size:20px;
+  animation: float 4s infinite ease-in-out;
+}
 
-    @keyframes flotar {
-      from {
-        transform: translateY(100vh);
-        opacity: 1;
-      }
-      to {
-        transform: translateY(-10vh);
-        opacity: 0;
-      }
-    }
-  </style>
+button{
+  margin-top:20px;
+  padding:15px 30px;
+  font-size:18px;
+  border:none;
+  border-radius:40px;
+  background:white;
+  color:#ff2d6f;
+  font-weight:bold;
+  box-shadow:0 0 20px white;
+}
+
+canvas{
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:1;
+}
+
+@keyframes glow{
+  from{ text-shadow:0 0 10px pink; }
+  to{ text-shadow:0 0 30px hotpink,0 0 50px deeppink; }
+}
+
+@keyframes float{
+  0%{ transform:translateY(0); }
+  50%{ transform:translateY(-10px); }
+  100%{ transform:translateY(0); }
+}
+</style>
 </head>
 
 <body>
 
-<h1>Te amo mucho mi pequeña Eli 💕</h1>
-<p>
-Nunca cambies.<br>
-Eres lo más bonito que me pasó 💖
+<canvas id="c"></canvas>
+
+<div class="container">
+  <h1>Te amo mi vida 💕</h1>
+
+<p class="msg">
+Te amo mi vida 💕<br>
+Te amo mi pequeña Eli 💖<br>
+Te amo más de lo que las palabras alcanzan 💞<br><br>
+
+Eres mi poema favorito,<br>
+el que leo con el alma<br>
+y jamás me canso de sentir ✨<br><br>
+
+Si supieras cuántas veces<br>
+mi corazón pronuncia tu nombre<br>
+sin que yo diga nada 💓<br><br>
+
+Te amo en los días buenos,<br>
+te amo aún más en los difíciles,<br>
+te amo siempre 🫶<br><br>
+
+Eres calma cuando todo tiembla,<br>
+luz cuando dudo,<br>
+hogar cuando me pierdo 🌸<br><br>
+
+Te amo mi amor,<br>
+te amo mi vida,<br>
+te amo porque sí,<br>
+porque eres tú 💘
 </p>
 
-<audio autoplay loop>
+<p class="msg">
+No prometo perfección,<br>
+pero sí amor sincero,<br>
+miradas honestas,<br>
+y un corazón que siempre te elige 💞<br><br>
+
+Si el amor tuviera nombre,<br>
+llevaría el tuyo 💕<br><br>
+
+Hoy te amo,<br>
+mañana te amo más,<br>
+y siempre… te amo infinito ♾️
+</p>
+
+<p class="msg">
+Eres mi pensamiento favorito,<br>
+mi sonrisa involuntaria,<br>
+mi pedacito de eternidad ✨<br><br>
+
+Gracias por existir,<br>
+por ser tú,<br>
+por quedarte en mi corazón 💖
+</p>
+
+  <button onclick="document.getElementById('music').play()">▶️ Toca para escuchar</button>
+</div>
+
+<audio id="music" loop>
   <source src="https://files.catbox.moe/6o2k5v.mp3" type="audio/mpeg">
 </audio>
 
 <script>
-function crearCorazon() {
-  const c = document.createElement("div");
-  c.className = "heart";
-  c.innerHTML = "❤️";
-  c.style.left = Math.random() * 100 + "vw";
-  c.style.fontSize = Math.random() * 30 + 15 + "px";
-  c.style.animationDuration = Math.random() * 3 + 4 + "s";
-  document.body.appendChild(c);
+const canvas=document.getElementById("c");
+const ctx=canvas.getContext("2d");
 
-  setTimeout(() => {
-    c.remove();
-  }, 6000);
+function resize(){
+  canvas.width=innerWidth;
+  canvas.height=innerHeight;
+}
+resize();
+addEventListener("resize",resize);
+
+let hearts=[];
+function Heart(){
+  this.x=Math.random()*canvas.width;
+  this.y=canvas.height+Math.random()*200;
+  this.size=Math.random()*10+6;
+  this.speed=Math.random()*1.5+0.5;
+  this.alpha=Math.random()*0.5+0.5;
 }
 
-setInterval(crearCorazon, 300);
+function drawHeart(x,y,s,a){
+  ctx.save();
+  ctx.globalAlpha=a;
+  ctx.fillStyle="hotpink";
+  ctx.beginPath();
+  ctx.moveTo(x,y);
+  ctx.bezierCurveTo(x-s,y-s,x-2*s,y+s/2,x,y+2*s);
+  ctx.bezierCurveTo(x+2*s,y+s/2,x+s,y-s,x,y);
+  ctx.fill();
+  ctx.restore();
+}
+
+for(let i=0;i<120;i++) hearts.push(new Heart());
+
+function animate(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  hearts.forEach((h,i)=>{
+    drawHeart(h.x,h.y,h.size,h.alpha);
+    h.y-=h.speed;
+    if(h.y<-50) hearts[i]=new Heart();
+  });
+  requestAnimationFrame(animate);
+}
+animate();
 </script>
 
 </body>
